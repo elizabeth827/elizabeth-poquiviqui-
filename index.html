@@ -4,201 +4,396 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>makeup.eliza02 | Maquillaje Profesional</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --rose-gold: #e5b0a3;
-            --dark-mate: #1a1a1a;
+            --rose-gold-dark: #d49a8c;
+            --dark-mate: #121212;
             --soft-cream: #fdfaf9;
         }
+
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--soft-cream);
             color: var(--dark-mate);
-            scroll-behavior: smooth;
+            overflow-x: hidden;
         }
+
         .font-serif {
             font-family: 'Playfair Display', serif;
         }
+
         .bg-rose-gold { background-color: var(--rose-gold); }
         .text-rose-gold { color: var(--rose-gold); }
         .border-rose-gold { border-color: var(--rose-gold); }
-        
-        .hero-gradient {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=1920');
+
+        /* Animaciones y Efectos */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=1920');
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
         }
-        .service-card:hover {
-            transform: translateY(-5px);
-            transition: all 0.3s ease;
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
-        .form-input {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 0.5rem;
-            margin-top: 0.5rem;
-            outline: none;
-            transition: border-color 0.3s;
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
-        .form-input:focus {
+
+        .input-focus:focus {
             border-color: var(--rose-gold);
+            box-shadow: 0 0 0 2px rgba(229, 176, 163, 0.2);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FAQ Accordion Styles */
+        .faq-item {
+            border-bottom: 1px solid rgba(229, 176, 163, 0.2);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--soft-cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--rose-gold);
+            border-radius: 10px;
         }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- Navegación -->
-    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <!-- Header / Nav -->
+    <nav class="fixed w-full z-[100] transition-all duration-300 glass-nav border-b border-rose-gold/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
+            <div class="flex justify-between h-20 items-center">
                 <div class="flex-shrink-0">
-                    <span class="text-2xl font-serif font-bold tracking-tighter text-rose-gold">makeup.eliza02</span>
+                    <a href="#inicio" class="text-2xl md:text-3xl font-serif font-bold tracking-tighter text-rose-gold">
+                        makeup.eliza02
+                    </a>
                 </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#inicio" class="hover:text-rose-gold px-3 py-2 transition-colors font-medium">Inicio</a>
-                        <a href="#servicios" class="hover:text-rose-gold px-3 py-2 transition-colors font-medium">Servicios</a>
-                        <a href="#sobre-mi" class="hover:text-rose-gold px-3 py-2 transition-colors font-medium">Sobre Mí</a>
-                        <a href="#reserva" class="bg-rose-gold text-white px-5 py-2 rounded-full hover:opacity-90 transition-opacity font-semibold">Reservar</a>
-                    </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium hover:text-rose-gold transition-colors">INICIO</a>
+                    <a href="#servicios" class="text-sm font-medium hover:text-rose-gold transition-colors">SERVICIOS</a>
+                    <a href="#portafolio" class="text-sm font-medium hover:text-rose-gold transition-colors">PORTAFOLIO</a>
+                    <a href="#sobre-mi" class="text-sm font-medium hover:text-rose-gold transition-colors">SOBRE MÍ</a>
+                    <a href="#ayuda" class="text-sm font-medium hover:text-rose-gold transition-colors">AYUDA</a>
+                    <a href="#reserva" class="bg-rose-gold text-white px-6 py-2.5 rounded-full hover:bg-opacity-90 transition-all font-semibold shadow-lg shadow-rose-gold/20">
+                        RESERVAR CITA
+                    </a>
                 </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden text-rose-gold">
+                    <button id="mobile-menu-button" class="p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-4 text-center">
+                <a href="#inicio" class="block py-2 text-lg font-medium">Inicio</a>
+                <a href="#servicios" class="block py-2 text-lg font-medium">Servicios</a>
+                <a href="#portafolio" class="block py-2 text-lg font-medium">Portafolio</a>
+                <a href="#sobre-mi" class="block py-2 text-lg font-medium">Sobre Mí</a>
+                <a href="#ayuda" class="block py-2 text-lg font-medium">Ayuda</a>
+                <a href="#reserva" class="block bg-rose-gold text-white py-3 rounded-xl font-bold">Reservar</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="inicio" class="relative h-screen flex items-center justify-center text-center text-white hero-gradient px-4">
-        <div class="max-w-3xl">
-            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6">Resalta tu Belleza Real</h1>
-            <p class="text-xl md:text-2xl mb-8 font-light italic">Maquillaje profesional para cada momento especial de tu vida.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#reserva" class="bg-rose-gold text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-transform flex items-center justify-center">
-                    <i class="fas fa-calendar-alt mr-2"></i> Agendar Ahora
+    <section id="inicio" class="hero-section min-h-screen flex items-center justify-center text-center px-4 relative overflow-hidden">
+        <div class="max-w-4xl z-10">
+            <span class="inline-block text-rose-gold font-semibold tracking-[0.3em] mb-4 uppercase animate-pulse">Maquillaje Profesional</span>
+            <h1 class="text-5xl md:text-8xl font-serif font-bold text-white mb-6 leading-tight">
+                Resalta tu <br><span class="italic text-rose-gold">Belleza Real</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-200 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
+                Transformando rostros con pasión y elegancia en Santa Cruz. Especialista en crear looks inolvidables para tus mejores momentos.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#reserva" class="group bg-rose-gold text-white px-10 py-4 rounded-full text-lg font-bold hover:scale-105 transition-all shadow-xl shadow-rose-gold/30 flex items-center">
+                    <i class="fas fa-calendar-alt mr-3 group-hover:rotate-12 transition-transform"></i>
+                    Agendar Ahora
                 </a>
-                <a href="#servicios" class="border-2 border-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-black transition-all">
-                    Ver Servicios
+                <a href="#servicios" class="px-10 py-4 rounded-full text-lg font-semibold text-white border border-white/40 hover:bg-white hover:text-black transition-all backdrop-blur-sm">
+                    Explorar Servicios
                 </a>
             </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
         </div>
     </section>
 
     <!-- Servicios -->
-    <section id="servicios" class="py-24 bg-white">
+    <section id="servicios" class="py-32 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-serif font-bold mb-4">Mis Especialidades</h2>
-                <div class="w-24 h-1 bg-rose-gold mx-auto mb-4"></div>
-                <p class="text-gray-600 max-w-lg mx-auto">Técnicas profesionales adaptadas a tu estilo y tipo de piel.</p>
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Nuestros Servicios</h2>
+                <div class="w-20 h-1 bg-rose-gold mx-auto mb-6"></div>
+                <p class="text-gray-500 max-w-xl mx-auto text-lg">Ofrecemos una variedad de técnicas profesionales diseñadas para realzar tus facciones naturales.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 <!-- Servicio 1 -->
-                <div class="service-card bg-gray-50 rounded-2xl overflow-hidden shadow-sm border border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&q=80&w=800" alt="Maquillaje Social" class="h-64 w-full object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-serif font-bold mb-2">Maquillaje Social</h3>
-                        <p class="text-gray-600 mb-4">Perfecto para eventos, cenas o graduaciones. Look elegante y duradero.</p>
-                        <span class="text-rose-gold font-bold">Desde 150 BS</span>
+                <div class="card-hover group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm reveal">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&q=80&w=800" alt="Maquillaje Social" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-1 rounded-full text-rose-gold font-bold text-sm">POPULAR</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-bold mb-3">Maquillaje Social</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Ideal para eventos nocturnos, cenas especiales o graduaciones donde buscas un acabado elegante.</p>
+                        <div class="flex justify-between items-center border-t border-gray-50 pt-6">
+                            <span class="text-rose-gold font-bold text-xl italic">Desde 150 BS</span>
+                            <a href="#reserva" class="text-dark-mate font-bold text-sm hover:text-rose-gold transition-colors">RESERVAR →</a>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Servicio 2 -->
-                <div class="service-card bg-gray-50 rounded-2xl overflow-hidden shadow-sm border border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=800" alt="Maquillaje Glam" class="h-64 w-full object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-serif font-bold mb-2">Glam & Full Color</h3>
-                        <p class="text-gray-600 mb-4">Brillos, sombras intensas y pestañas de impacto para las más audaces.</p>
-                        <span class="text-rose-gold font-bold">Desde 250 BS</span>
+                <div class="card-hover group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=800" alt="Glam & Full Color" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-bold mb-3">Glam & Full Color</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Técnicas de tendencia con sombras vibrantes, cortes de cuenca y pestañas de impacto.</p>
+                        <div class="flex justify-between items-center border-t border-gray-50 pt-6">
+                            <span class="text-rose-gold font-bold text-xl italic">Desde 250 BS</span>
+                            <a href="#reserva" class="text-dark-mate font-bold text-sm hover:text-rose-gold transition-colors">RESERVAR →</a>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Servicio 3 -->
-                <div class="service-card bg-gray-50 rounded-2xl overflow-hidden shadow-sm border border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&q=80&w=800" alt="Maquillaje Profesional" class="h-64 w-full object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-serif font-bold mb-2">Editorial & Novias</h3>
-                        <p class="text-gray-600 mb-4">Preparación premium para fotografía y el día más importante de tu vida.</p>
-                        <span class="text-rose-gold font-bold">Consultar presupuesto</span>
+                <div class="card-hover group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&q=80&w=800" alt="Novias & Editorial" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-bold mb-3">Novias & Editorial</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Maquillaje de larga duración, a prueba de agua y flashes, perfecto para el día de tu boda.</p>
+                        <div class="flex justify-between items-center border-t border-gray-50 pt-6">
+                            <span class="text-rose-gold font-bold text-xl italic">Consultar</span>
+                            <a href="#reserva" class="text-dark-mate font-bold text-sm hover:text-rose-gold transition-colors">RESERVAR →</a>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portafolio -->
+    <section id="portafolio" class="py-24 bg-zinc-950 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="text-4xl font-serif font-bold mb-4">Muestra de Mi Arte</h2>
+                    <p class="text-gray-400">Resultados reales en clientes reales.</p>
+                </div>
+                <a href="https://instagram.com/makeup.eliza02" target="_blank" class="text-rose-gold font-bold hover:underline mt-4 md:mt-0">Ver todo en Instagram <i class="fab fa-instagram ml-1"></i></a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="reveal"><img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?auto=format&fit=crop&q=80&w=600" class="rounded-xl aspect-square object-cover hover:opacity-75 transition-opacity cursor-pointer"></div>
+                <div class="reveal" style="transition-delay: 100ms;"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&q=80&w=600" class="rounded-xl aspect-square object-cover hover:opacity-75 transition-opacity cursor-pointer"></div>
+                <div class="reveal" style="transition-delay: 200ms;"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=600" class="rounded-xl aspect-square object-cover hover:opacity-75 transition-opacity cursor-pointer"></div>
+                <div class="reveal" style="transition-delay: 300ms;"><img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?auto=format&fit=crop&q=80&w=600" class="rounded-xl aspect-square object-cover hover:opacity-75 transition-opacity cursor-pointer"></div>
             </div>
         </div>
     </section>
 
     <!-- Sobre Mí -->
-    <section id="sobre-mi" class="py-24 bg-rose-gold/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-16">
-            <div class="w-full md:w-1/2">
+    <section id="sobre-mi" class="py-32 bg-rose-gold/5 relative overflow-hidden">
+        <div class="absolute -right-20 top-0 w-96 h-96 bg-rose-gold/10 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-20">
+            <div class="w-full md:w-1/2 reveal">
                 <div class="relative">
-                    <div class="absolute -top-4 -left-4 w-full h-full border-2 border-rose-gold rounded-2xl"></div>
-                    <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?auto=format&fit=crop&q=80&w=800" alt="Elizabeth Poquiviqui" class="relative rounded-2xl shadow-xl w-full object-cover aspect-[4/5]">
+                    <div class="absolute -top-6 -left-6 w-full h-full border border-rose-gold/30 rounded-3xl hidden md:block"></div>
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?auto=format&fit=crop&q=80&w=800" alt="Elizabeth Poquiviqui" class="w-full object-cover aspect-[4/5] scale-105 hover:scale-100 transition-transform duration-1000">
+                    </div>
                 </div>
             </div>
-            <div class="w-full md:w-1/2">
-                <h2 class="text-4xl font-serif font-bold mb-6">Elizabeth Poquiviqui</h2>
-                <h3 class="text-xl text-rose-gold font-semibold mb-4 italic">Experta en Belleza y Transformación</h3>
-                <p class="text-gray-700 leading-relaxed mb-6 text-lg">
-                    Fundadora de <strong>makeup.eliza02</strong>, mi misión es resaltar la belleza que ya existe en ti. Con años de formación en técnicas internacionales, garantizo un acabado impecable y profesional.
+            <div class="w-full md:w-1/2 reveal">
+                <span class="text-rose-gold font-bold tracking-widest text-sm mb-4 block">TU MAQUILLISTA PROFESIONAL</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-8 leading-tight">Elizabeth Poquiviqui</h2>
+                <p class="text-gray-700 text-lg leading-relaxed mb-8 italic">
+                    "Creo firmemente que el maquillaje no es una máscara, sino un accesorio para resaltar la seguridad y belleza que ya vive en cada mujer."
                 </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                    <div class="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm">
-                        <i class="fas fa-magic text-rose-gold"></i>
-                        <span class="font-medium">Productos de Lujo</span>
-                    </div>
-                    <div class="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm">
-                        <i class="fas fa-heart text-rose-gold"></i>
-                        <span class="font-medium">Atención Personalizada</span>
-                    </div>
-                </div>
-                <a href="#reserva" class="inline-block text-rose-gold font-bold border-b-2 border-rose-gold pb-1 hover:text-rose-gold/80 transition-colors">Empecemos tu cambio hoy mismo →</a>
+                <p class="text-gray-600 mb-10 leading-relaxed">
+                    Con años de trayectoria en Santa Cruz, me he especializado en técnicas de piel blindada y maquillaje para novias.
+                </p>
+                <a href="#reserva" class="inline-flex items-center text-dark-mate font-bold border-b-2 border-rose-gold pb-1 hover:text-rose-gold transition-colors text-lg">
+                    Agendemos tu transformación <i class="fas fa-arrow-right ml-3"></i>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Formulario de Reserva -->
-    <section id="reserva" class="py-24 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-zinc-800">
-                <div class="w-full md:w-1/2 p-12 text-white bg-rose-gold flex flex-col justify-center">
-                    <h2 class="text-4xl font-serif font-bold mb-6">Reserva tu Cita</h2>
-                    <p class="mb-8 opacity-90">Completa tus datos y te enviaré una confirmación directamente a tu WhatsApp.</p>
-                    <div class="space-y-4">
-                        <div class="flex items-center space-x-4">
-                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></div>
-                            <span>Santa Cruz, Bolivia</span>
-                        </div>
-                        <div class="flex items-center space-x-4">
-                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center"><i class="fas fa-clock"></i></div>
-                            <span>Horarios: 09:00 - 20:00</span>
+    <!-- Ayuda (Sección Nueva) -->
+    <section id="ayuda" class="py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-serif font-bold mb-4">¿Tienes Dudas?</h2>
+                <div class="w-20 h-1 bg-rose-gold mx-auto mb-6"></div>
+                <p class="text-gray-500">Aquí respondemos las preguntas más frecuentes de nuestras clientas.</p>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer group" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-lg pr-4">¿Con cuánta anticipación debo reservar?</h4>
+                        <i class="fas fa-chevron-down text-rose-gold faq-icon transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-600 leading-relaxed">
+                        Recomendamos reservar con al menos 2 semanas de anticipación para eventos sociales y de 2 a 3 meses para novias. Sin embargo, puedes consultarnos por WhatsApp si tenemos espacios libres de último minuto.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer group" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-lg pr-4">¿Qué marcas de productos utilizas?</h4>
+                        <i class="fas fa-chevron-down text-rose-gold faq-icon transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-600 leading-relaxed">
+                        Trabajamos exclusivamente con marcas de alta gama y profesionales como MAC, Estée Lauder, Anastasia Beverly Hills y Huda Beauty para garantizar la durabilidad y salud de tu piel.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer group" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-lg pr-4">¿Realizas servicios a domicilio?</h4>
+                        <i class="fas fa-chevron-down text-rose-gold faq-icon transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-600 leading-relaxed">
+                        ¡Sí! Ofrecemos servicio a domicilio dentro del área urbana de Santa Cruz para grupos de 2 o más personas y para servicios de Novias (el costo varía según la distancia).
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer group" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-lg pr-4">¿Cuál es la política de cancelación?</h4>
+                        <i class="fas fa-chevron-down text-rose-gold faq-icon transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-600 leading-relaxed">
+                        Para confirmar tu cita solicitamos un adelanto del 50%. En caso de cancelación con menos de 48 horas de aviso, el depósito no es reembolsable pero puede reprogramarse según disponibilidad.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center reveal">
+                <p class="text-gray-500 mb-6">¿Tu pregunta no está aquí?</p>
+                <a href="https://wa.me/59169959650" target="_blank" class="text-rose-gold font-bold border border-rose-gold px-8 py-3 rounded-full hover:bg-rose-gold hover:text-white transition-all inline-block">
+                    Pregúntanos por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reserva -->
+    <section id="reserva" class="py-32 bg-rose-gold/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-zinc-900 rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row border border-zinc-800 reveal">
+                <!-- Info Side -->
+                <div class="w-full md:w-5/12 p-10 md:p-16 text-white bg-rose-gold flex flex-col">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Reserva <br>tu Cita</h2>
+                    <p class="mb-12 text-white/90 text-lg">Estamos listos para hacerte brillar. Al completar el formulario, nos pondremos en contacto contigo vía WhatsApp.</p>
+                    <div class="mt-auto space-y-8">
+                        <div class="flex items-start space-x-5">
+                            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0 text-xl"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Ubicación</h4>
+                                <p class="text-white/80">Santa Cruz de la Sierra, Bolivia</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="w-full md:w-1/2 p-12 bg-white">
-                    <form id="whatsappForm" class="space-y-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700">Nombre Completo</label>
-                            <input type="text" id="nombre" required placeholder="Ej. Ana García" class="form-input">
+
+                <!-- Form Side -->
+                <div class="w-full md:w-7/12 p-10 md:p-16 bg-white">
+                    <form id="whatsappForm" class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-3">Tu Nombre</label>
+                                <input type="text" id="nombre" required placeholder="Ej. Alejandra" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-4 input-focus outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-3">WhatsApp</label>
+                                <input type="tel" id="telefono" required placeholder="70000000" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-4 input-focus outline-none transition-all">
+                            </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700">Tipo de Servicio</label>
-                            <select id="servicio" required class="form-input">
-                                <option value="" disabled selected>Selecciona un servicio</option>
+                            <label class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-3">Tipo de Servicio</label>
+                            <select id="servicio" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-4 input-focus outline-none transition-all appearance-none cursor-pointer">
+                                <option value="" disabled selected>Elige un estilo</option>
                                 <option value="Maquillaje Social">Maquillaje Social</option>
                                 <option value="Glam & Full Color">Glam & Full Color</option>
-                                <option value="Maquillaje Sencillo">Maquillaje Sencillo</option>
-                                <option value="Maquillaje Profesional/Novia">Profesional / Editorial</option>
+                                <option value="Novia / Editorial">Novia / Editorial</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700">Fecha Tentativa</label>
-                            <input type="date" id="fecha" required class="form-input">
+                            <label class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-3">Fecha del Evento</label>
+                            <input type="date" id="fecha" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-4 input-focus outline-none transition-all">
                         </div>
-                        <button type="submit" class="w-full bg-zinc-900 text-white py-4 rounded-xl font-bold hover:bg-zinc-800 transition-colors flex items-center justify-center">
-                            <i class="fab fa-whatsapp mr-2 text-xl"></i> Enviar a WhatsApp
+                        <button type="submit" class="w-full bg-zinc-900 text-white py-5 rounded-2xl font-bold hover:bg-zinc-800 transition-all shadow-xl flex items-center justify-center text-lg">
+                            <i class="fab fa-whatsapp mr-3 text-2xl text-green-400"></i>
+                            Solicitar Disponibilidad
                         </button>
                     </form>
                 </div>
@@ -207,65 +402,106 @@
     </section>
 
     <!-- Footer -->
-    <footer id="contacto" class="bg-zinc-950 text-white py-20 border-t border-zinc-900">
+    <footer class="bg-zinc-950 text-white pt-24 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16 text-center md:text-left">
-                <div>
-                    <h4 class="text-3xl font-serif font-bold mb-6 text-rose-gold">makeup.eliza02</h4>
-                    <p class="text-gray-500 italic">"Donde el arte y la belleza se encuentran."</p>
-                </div>
-                <div>
-                    <h4 class="text-xl font-bold mb-6 uppercase tracking-widest">Contacto</h4>
-                    <p class="text-gray-400 mb-2">WhatsApp: +591 69959650</p>
-                    <p class="text-gray-400">Email: contacto@makeupeliza.com</p>
-                </div>
-                <div>
-                    <h4 class="text-xl font-bold mb-6 uppercase tracking-widest">Sígueme</h4>
-                    <div class="flex justify-center md:justify-start gap-6 text-2xl">
-                        <a href="https://facebook.com/makeup.eliza02" target="_blank" class="hover:text-rose-gold transition-all"><i class="fab fa-facebook"></i></a>
-                        <a href="https://instagram.com/makeup.eliza02" target="_blank" class="hover:text-rose-gold transition-all"><i class="fab fa-instagram"></i></a>
-                        <a href="https://tiktok.com/@makeup.eliza02" target="_blank" class="hover:text-rose-gold transition-all"><i class="fab fa-tiktok"></i></a>
-                        <a href="https://youtube.com/@makeup.eliza02" target="_blank" class="hover:text-rose-gold transition-all"><i class="fab fa-youtube"></i></a>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <h4 class="text-4xl font-serif font-bold mb-6 text-rose-gold">makeup.eliza02</h4>
+                    <p class="text-gray-400 text-lg max-w-md mb-8">
+                        Resaltando tu esencia única a través del arte del maquillaje.
+                    </p>
+                    <div class="flex gap-6 text-2xl">
+                        <a href="https://instagram.com/makeup.eliza02" target="_blank" class="text-white hover:text-rose-gold transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white hover:text-rose-gold transition-all"><i class="fab fa-tiktok"></i></a>
                     </div>
                 </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-[0.3em] text-rose-gold mb-8">Ayuda</h4>
+                    <ul class="space-y-4 text-gray-400 font-medium">
+                        <li><a href="#ayuda" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#reserva" class="hover:text-white transition-colors">Contacto</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cuidados</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="pt-8 border-t border-zinc-900 text-center text-gray-600">
-                <p>&copy; 2024 Elizabeth Poquiviqui | Desarrollado para makeup.eliza02</p>
+            <div class="pt-12 border-t border-zinc-900 text-center">
+                <p class="text-gray-500 text-sm">&copy; 2024 Elizabeth Poquiviqui. Santa Cruz, Bolivia.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Botón WhatsApp Flotante -->
-    <a href="https://wa.me/59169959650?text=Hola%20Elizabeth,%20tengo%20una%20consulta%20sobre%20tus%20servicios" 
-       target="_blank"
-       class="fixed bottom-6 right-6 bg-[#25d366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50">
-        <i class="fab fa-whatsapp text-3xl"></i>
+    <!-- Botón Flotante -->
+    <a href="https://wa.me/59169959650" target="_blank" class="fixed bottom-8 right-8 z-[150]">
+        <div class="bg-[#25d366] text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-transform">
+            <i class="fab fa-whatsapp"></i>
+        </div>
     </a>
 
     <script>
-        // Lógica del Formulario de WhatsApp
+        // Navegación Scroll Efecto
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-xl', 'py-1');
+            } else {
+                nav.classList.remove('shadow-xl', 'py-1');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion Logic
+        function toggleFaq(element) {
+            const isActive = element.classList.contains('active');
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            // Open clicked if it wasn't active
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+
+        // Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // Formulario WhatsApp
         document.getElementById('whatsappForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
             const nombre = document.getElementById('nombre').value;
             const servicio = document.getElementById('servicio').value;
             const fecha = document.getElementById('fecha').value;
+            const telefono = document.getElementById('telefono').value;
             
-            // Construir el mensaje de WhatsApp
             const numero = "59169959650";
-            const mensaje = `Hola Elizabeth! Mi nombre es *${nombre}*. Me gustaría reservar una cita para el servicio de *${servicio}* el día *${fecha}*. ¿Está disponible?`;
+            const mensaje = `¡Hola Elizabeth! ✨\n\nMi nombre es *${nombre}* (${telefono}). Me gustaría reservar una cita para *${servicio}* el día *${fecha}*. ¿Está disponible?`;
             
-            // Codificar el mensaje para URL
-            const urlMensaje = encodeURIComponent(mensaje);
-            
-            // Redirigir a WhatsApp
-            window.open(`https://wa.me/${numero}?text=${urlMensaje}`, '_blank');
+            window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`, '_blank');
         });
 
-        // Suavizar el scroll
+        // Smooth Scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
+                mobileMenu.classList.add('hidden');
                 document.querySelector(this.getAttribute('href')).scrollIntoView({
                     behavior: 'smooth'
                 });
